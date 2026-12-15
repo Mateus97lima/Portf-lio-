@@ -1,0 +1,192 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+@use "../../../shared/styles/animations";
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(30, 27, 75, 0.5) 0%, transparent 58%),
+    linear-gradient(180deg, $space-void 0%, $space-abyss 52%, #040714 100%);
+}
+
+.nebulaField {
+  position: absolute;
+  inset: -14%;
+  will-change: transform;
+  transition: transform 240ms ease-out;
+}
+
+.nebulaCloud {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(76px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.nebulaViolet {
+  top: -10%;
+  left: -8%;
+  width: 56vw;
+  height: 56vw;
+  max-width: 820px;
+  max-height: 820px;
+  background: radial-gradient(
+    circle,
+    rgba($nebula-violet, 0.48) 0%,
+    rgba($nebula-indigo, 0.28) 44%,
+    transparent 74%
+  );
+  animation: nebula-drift 24s ease-in-out infinite;
+}
+
+.nebulaPink {
+  top: 16%;
+  right: -12%;
+  width: 50vw;
+  height: 50vw;
+  max-width: 740px;
+  max-height: 740px;
+  background: radial-gradient(
+    circle,
+    rgba($nebula-pink, 0.38) 0%,
+    rgba($nebula-purple, 0.22) 48%,
+    transparent 74%
+  );
+  animation:
+    nebula-drift 29s ease-in-out infinite -9s,
+    nebula-breathe 14s ease-in-out infinite -3s;
+}
+
+.nebulaBlue {
+  bottom: -16%;
+  left: 18%;
+  width: 58vw;
+  height: 46vw;
+  max-width: 860px;
+  max-height: 680px;
+  background: radial-gradient(
+    circle,
+    rgba($nebula-blue, 0.32) 0%,
+    rgba($nebula-indigo, 0.2) 46%,
+    transparent 74%
+  );
+  animation: nebula-drift 32s ease-in-out infinite -17s;
+}
+
+.nebulaSwirl {
+  top: 24%;
+  left: 24%;
+  width: 52vw;
+  height: 52vw;
+  max-width: 760px;
+  max-height: 760px;
+  border-radius: 9999px;
+  filter: blur(84px);
+  opacity: 0.32;
+  mix-blend-mode: screen;
+  background: conic-gradient(
+    from 40deg,
+    rgba($nebula-violet, 0.42),
+    rgba($nebula-pink, 0.36),
+    rgba($nebula-blue, 0.28),
+    rgba($nebula-indigo, 0.36),
+    rgba($nebula-violet, 0.42)
+  );
+  mask-image: radial-gradient(circle, black 18%, transparent 70%);
+  animation: nebula-swirl 56s linear infinite;
+}
+
+.nebulaRibbon {
+  top: 32%;
+  left: -15%;
+  width: 130%;
+  height: 36vh;
+  max-height: 360px;
+  filter: blur(72px);
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba($nebula-indigo, 0.34) 22%,
+    rgba($nebula-purple, 0.42) 48%,
+    rgba($nebula-pink, 0.34) 70%,
+    rgba($nebula-blue, 0.26) 86%,
+    transparent 100%
+  );
+  animation: nebula-ribbon-flow 22s ease-in-out infinite;
+}
+
+.nebulaCorePulse {
+  top: 8%;
+  left: 38%;
+  width: 34vw;
+  height: 34vw;
+  max-width: 480px;
+  max-height: 480px;
+  border-radius: 9999px;
+  filter: blur(68px);
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    rgba(244, 114, 182, 0.34) 0%,
+    rgba(168, 85, 247, 0.24) 48%,
+    transparent 74%
+  );
+  animation: nebula-breathe 11s ease-in-out infinite;
+}
+
+.cosmicGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 50% 35%, black 15%, transparent 78%);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    transparent 40%,
+    rgba(3, 5, 13, 0.62) 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .nebulaCloud,
+  .nebulaRibbon,
+  .nebulaCorePulse {
+    filter: blur(54px);
+    opacity: 0.36;
+  }
+
+  .nebulaSwirl {
+    display: none;
+  }
+}
+
+@include reduced-motion-safe {
+  .nebulaField {
+    transform: none !important;
+    transition: none;
+  }
+
+  .nebulaViolet,
+  .nebulaPink,
+  .nebulaBlue,
+  .nebulaSwirl,
+  .nebulaRibbon,
+  .nebulaCorePulse {
+    animation: none;
+  }
+}

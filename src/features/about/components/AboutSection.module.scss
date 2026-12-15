@@ -1,0 +1,47 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+
+.storyCard {
+  @include cosmic-glass(0.64, 18px);
+  border-radius: $radius-lg;
+}
+
+.timelineTrack {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 1.05rem;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      rgba($nebula-blue, 0.75) 0%,
+      rgba($nebula-purple, 0.65) 55%,
+      rgba($nebula-pink, 0.25) 100%
+    );
+  }
+}
+
+.chapterCard {
+  @include cosmic-glass(0.55, 16px);
+  border-radius: $radius-md;
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic;
+
+  &:hover {
+    transform: translateX(4px);
+    border-color: rgba($nebula-purple, 0.45);
+    box-shadow: 0 18px 40px -24px rgba($nebula-violet, 0.65);
+  }
+
+  @include reduced-motion-safe {
+    &:hover {
+      transform: none;
+    }
+  }
+}

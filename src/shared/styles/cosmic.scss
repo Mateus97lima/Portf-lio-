@@ -1,0 +1,58 @@
+@use "variables" as *;
+@use "mixins" as *;
+@use "animations";
+
+.cosmic-shell {
+  position: relative;
+  min-height: 100vh;
+  background-color: $space-void;
+  color: $starlight-primary;
+  overflow-x: clip;
+}
+
+.cosmic-surface {
+  @include cosmic-glass(0.62, 18px);
+  border-radius: $radius-lg;
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic;
+
+  &:hover {
+    border-color: rgba($nebula-purple, 0.4);
+  }
+}
+
+.cosmic-border-glow {
+  @include nebula-glow($nebula-violet, $nebula-pink);
+}
+
+.cosmic-text-gradient {
+  background: linear-gradient(
+    115deg,
+    $starlight-primary 0%,
+    #c4b5fd 38%,
+    #f472b6 72%,
+    #67e8f9 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.cosmic-nebula-layer {
+  animation: nebula-drift 28s ease-in-out infinite;
+  will-change: transform;
+
+  @include reduced-motion-safe {
+    animation: none;
+  }
+}
+
+@include reduced-motion-safe {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

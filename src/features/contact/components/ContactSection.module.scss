@@ -1,0 +1,30 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+
+.contactShell {
+  @include cosmic-glass(0.68, 22px);
+  border-radius: $radius-lg;
+  position: relative;
+  overflow: hidden;
+}
+
+.channelCard {
+  @include cosmic-glass(0.55, 16px);
+  border-radius: $radius-md;
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba($nebula-blue, 0.45);
+    box-shadow: 0 18px 38px -22px rgba($nebula-blue, 0.65);
+  }
+
+  @include reduced-motion-safe {
+    &:hover {
+      transform: none;
+    }
+  }
+}

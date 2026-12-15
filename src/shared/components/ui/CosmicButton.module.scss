@@ -1,0 +1,104 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: $radius-pill;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  transition:
+    transform $transition-cosmic,
+    box-shadow $transition-cosmic,
+    border-color $transition-cosmic,
+    background-color $transition-cosmic;
+
+  &:focus-visible {
+    outline: 2px solid $nebula-blue;
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  @include reduced-motion-safe {
+    transition: background-color 150ms ease, border-color 150ms ease;
+
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+.primary {
+  background: linear-gradient(125deg, $nebula-indigo 0%, $nebula-violet 48%, $nebula-pink 100%);
+  color: $starlight-primary;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 12px 32px -10px rgba($nebula-violet, 0.72),
+    0 0 28px -8px rgba($nebula-pink, 0.55);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 18px 38px -10px rgba($nebula-violet, 0.88),
+      0 0 38px -4px rgba($nebula-pink, 0.7);
+  }
+}
+
+.secondary {
+  @include cosmic-glass(0.55, 14px);
+  color: $starlight-primary;
+  border: 1px solid rgba(168, 85, 247, 0.34);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($nebula-blue, 0.65);
+    box-shadow:
+      0 14px 30px -14px rgba($nebula-blue, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+.shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -15%;
+    bottom: -15%;
+    width: 42%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.26) 50%,
+      transparent 100%
+    );
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 650ms ease;
+  }
+}
+
+.button:hover .shimmer::after {
+  transform: translateX(270%) skewX(-18deg);
+}
+
+@include reduced-motion-safe {
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
+  }
+
+  .shimmer {
+    display: none;
+  }
+}

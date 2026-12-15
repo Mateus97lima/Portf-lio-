@@ -1,0 +1,224 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+@use "../../../shared/styles/animations";
+
+.orbitStage {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba($nebula-violet, 0.16) 0%,
+    rgba($nebula-indigo, 0.08) 42%,
+    transparent 74%
+  );
+
+  &:hover .orbitLayer,
+  &:focus-within .orbitLayer,
+  &:hover .planetKeepUpright,
+  &:focus-within .planetKeepUpright {
+    animation-play-state: paused;
+  }
+}
+
+.orbitLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.orbitRing1 {
+  animation: orbit-spin 46s linear infinite;
+}
+
+.orbitRing2 {
+  animation: orbit-counter-spin 68s linear infinite;
+}
+
+.orbitRing3 {
+  animation: orbit-spin 92s linear infinite;
+}
+
+.orbitTrack {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px dashed rgba(148, 163, 184, 0.22);
+  pointer-events: none;
+}
+
+.track1 {
+  inset: 31%;
+  border-color: rgba($nebula-blue, 0.3);
+}
+
+.track2 {
+  inset: 17%;
+  border-color: rgba($nebula-purple, 0.28);
+}
+
+.track3 {
+  inset: 4%;
+  border-color: rgba($nebula-pink, 0.24);
+}
+
+.planetAnchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  z-index: 5;
+
+  &:hover,
+  &:focus-within {
+    z-index: 30;
+  }
+}
+
+.planetKeepUpright {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbitRing1 .planetKeepUpright {
+  animation: orbit-counter-spin 46s linear infinite;
+}
+
+.orbitRing2 .planetKeepUpright {
+  animation: orbit-spin 68s linear infinite;
+}
+
+.orbitRing3 .planetKeepUpright {
+  animation: orbit-counter-spin 92s linear infinite;
+}
+
+.planetNode {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 9999px;
+  background: rgba(10, 15, 36, 0.88);
+  border: 1px solid rgba(196, 181, 253, 0.34);
+  color: $starlight-primary;
+  box-shadow: 0 0 24px -6px var(--tech-glow, rgba(168, 85, 247, 0.65));
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic,
+    opacity $transition-cosmic;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.18);
+    border-color: var(--tech-glow, #c084fc);
+    box-shadow:
+      0 0 28px -2px var(--tech-glow, rgba(168, 85, 247, 0.9)),
+      inset 0 0 14px -4px var(--tech-glow, rgba(168, 85, 247, 0.45));
+    outline: none;
+    z-index: 20;
+  }
+}
+
+.planetNodeActive {
+  transform: scale(1.15);
+  border-color: var(--tech-glow, #c084fc);
+  box-shadow:
+    0 0 30px 0 var(--tech-glow, rgba(168, 85, 247, 0.9)),
+    inset 0 0 16px -4px var(--tech-glow, rgba(168, 85, 247, 0.55));
+}
+
+.planetLabel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  white-space: nowrap;
+  padding: 0.15rem 0.5rem;
+  border-radius: $radius-pill;
+  background: rgba(6, 10, 24, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  font-size: 0.675rem;
+  font-weight: 600;
+  color: $starlight-primary;
+  pointer-events: none;
+}
+
+.centerStar {
+  @include cosmic-glass(0.84, 18px);
+  position: absolute;
+  inset: 39%;
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-color: rgba($nebula-purple, 0.5);
+  box-shadow:
+    0 0 42px -8px rgba($nebula-violet, 0.72),
+    inset 0 0 26px rgba($nebula-pink, 0.22);
+}
+
+.techCard {
+  @include cosmic-glass(0.6, 16px);
+  border-radius: $radius-md;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 20% 20%,
+      color-mix(in srgb, var(--tech-glow, #a855f7) 24%, transparent),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity $transition-cosmic;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--tech-glow, rgba(168, 85, 247, 0.65));
+    box-shadow: 0 18px 38px -20px var(--tech-glow, rgba(168, 85, 247, 0.75));
+    outline: none;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+
+.telemetryPanel {
+  @include cosmic-glass(0.7, 20px);
+  border-radius: $radius-lg;
+}
+
+@include reduced-motion-safe {
+  .orbitRing1,
+  .orbitRing2,
+  .orbitRing3,
+  .orbitRing1 .planetKeepUpright,
+  .orbitRing2 .planetKeepUpright,
+  .orbitRing3 .planetKeepUpright {
+    animation: none;
+  }
+
+  .planetNode:hover,
+  .planetNode:focus-visible,
+  .techCard:hover,
+  .techCard:focus-visible {
+    transform: none;
+  }
+}

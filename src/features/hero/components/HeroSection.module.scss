@@ -1,0 +1,137 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+@use "../../../shared/styles/animations";
+
+.astrolabe {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+}
+
+.coreGlow {
+  position: absolute;
+  width: 56%;
+  height: 56%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba($nebula-pink, 0.45) 0%,
+    rgba($nebula-violet, 0.32) 45%,
+    rgba($nebula-blue, 0.12) 72%,
+    transparent 100%
+  );
+  filter: blur(22px);
+  animation: pulse-star 6s ease-in-out infinite;
+}
+
+.ringOuter,
+.ringMiddle,
+.ringInner {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+}
+
+.ringOuter {
+  inset: 4%;
+  border-style: dashed;
+  border-color: rgba($nebula-blue, 0.28);
+  animation: orbit-spin 42s linear infinite;
+}
+
+.ringMiddle {
+  inset: 16%;
+  border-color: rgba($nebula-purple, 0.36);
+  box-shadow: inset 0 0 28px -12px rgba($nebula-violet, 0.5);
+  animation: orbit-counter-spin 28s linear infinite;
+}
+
+.ringInner {
+  inset: 29%;
+  border-color: rgba($nebula-pink, 0.42);
+  animation: orbit-spin 18s linear infinite;
+}
+
+.satellite {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  top: -5.5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.satelliteBlue {
+  background: $nebula-blue;
+  box-shadow: 0 0 18px 2px rgba($nebula-blue, 0.85);
+}
+
+.satellitePink {
+  background: $nebula-pink;
+  box-shadow: 0 0 18px 2px rgba($nebula-pink, 0.85);
+}
+
+.satelliteViolet {
+  background: #c4b5fd;
+  box-shadow: 0 0 16px 2px rgba($nebula-purple, 0.85);
+}
+
+.coreCard {
+  @include cosmic-glass(0.75, 20px);
+  position: relative;
+  z-index: 2;
+  width: 48%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.45rem;
+  border-color: rgba($nebula-purple, 0.55);
+  box-shadow:
+    inset 0 0 32px rgba($nebula-violet, 0.24),
+    0 0 46px -8px rgba($nebula-purple, 0.65);
+}
+
+.avatarFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 24px rgba($nebula-blue, 0.28);
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform $transition-slow;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+}
+
+@include reduced-motion-safe {
+  .avatarImage:hover {
+    transform: none;
+  }
+}
+
+@include reduced-motion-safe {
+  .coreGlow,
+  .ringOuter,
+  .ringMiddle,
+  .ringInner {
+    animation: none;
+  }
+}

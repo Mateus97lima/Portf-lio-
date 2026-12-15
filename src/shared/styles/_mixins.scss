@@ -1,0 +1,47 @@
+@use "variables" as *;
+
+@mixin cosmic-glass($opacity: 0.64, $blur: 18px) {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 25, 58, $opacity) 0%,
+    rgba(8, 12, 29, calc($opacity + 0.12)) 100%
+  );
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $border-starlight;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px -24px rgba(3, 5, 13, 0.9);
+}
+
+@mixin nebula-glow($color-a: $nebula-violet, $color-b: $nebula-pink) {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba($color-a, 0.55), rgba($nebula-blue, 0.35), rgba($color-b, 0.5));
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    -webkit-mask-composite: xor;
+    pointer-events: none;
+    opacity: 0.55;
+    transition: opacity $transition-cosmic;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    opacity: 1;
+  }
+}
+
+@mixin reduced-motion-safe {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

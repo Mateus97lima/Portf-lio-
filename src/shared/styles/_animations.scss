@@ -1,0 +1,85 @@
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(3.5%, -2.5%, 0) scale(1.08) rotate(5deg);
+  }
+  66% {
+    transform: translate3d(-2.5%, 3%, 0) scale(0.96) rotate(-4deg);
+  }
+}
+
+@keyframes nebula-swirl {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) rotate(180deg) scale(1.07);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes nebula-breathe {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes nebula-ribbon-flow {
+  0%,
+  100% {
+    transform: translate3d(-3%, 1.5%, 0) rotate(-14deg) scaleX(1);
+  }
+  50% {
+    transform: translate3d(3%, -1.5%, 0) rotate(-10deg) scaleX(1.06);
+  }
+}
+
+@keyframes pulse-star {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-counter-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}

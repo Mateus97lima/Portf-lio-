@@ -1,0 +1,90 @@
+@use "../../../shared/styles/variables" as *;
+@use "../../../shared/styles/mixins" as *;
+
+.projectCard {
+  @include cosmic-glass(0.62, 18px);
+  border-radius: $radius-lg;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform $transition-cosmic,
+    border-color $transition-cosmic,
+    box-shadow $transition-cosmic;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 20%),
+      rgba($nebula-purple, 0.2),
+      rgba($nebula-blue, 0.08) 40%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity $transition-cosmic;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($nebula-purple, 0.5);
+    box-shadow:
+      0 26px 55px -24px rgba(3, 5, 13, 0.95),
+      0 0 36px -14px rgba($nebula-violet, 0.55);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+.previewFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.accentNebula {
+  background:
+    radial-gradient(circle at 22% 28%, rgba($nebula-violet, 0.65), transparent 55%),
+    radial-gradient(circle at 78% 72%, rgba($nebula-pink, 0.45), transparent 55%),
+    linear-gradient(135deg, #090d22 0%, #160f35 100%);
+}
+
+.accentAurora {
+  background:
+    radial-gradient(circle at 24% 30%, rgba($nebula-blue, 0.55), transparent 55%),
+    radial-gradient(circle at 80% 70%, rgba($nebula-violet, 0.5), transparent 55%),
+    linear-gradient(135deg, #071126 0%, #10193d 100%);
+}
+
+.accentQuasar {
+  background:
+    radial-gradient(circle at 26% 35%, rgba($nebula-pink, 0.52), transparent 55%),
+    radial-gradient(circle at 78% 25%, rgba($nebula-blue, 0.45), transparent 55%),
+    linear-gradient(135deg, #130924 0%, #09132b 100%);
+}
+
+.modalOverlay {
+  background: rgba(3, 5, 13, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.modalCard {
+  @include cosmic-glass(0.92, 24px);
+  border-radius: $radius-lg;
+  border-color: rgba($nebula-purple, 0.45);
+  box-shadow: 0 30px 70px -20px rgba(3, 5, 13, 0.95);
+}
+
+@include reduced-motion-safe {
+  .projectCard:hover {
+    transform: none;
+  }
+
+  .projectCard::before {
+    display: none;
+  }
+}
