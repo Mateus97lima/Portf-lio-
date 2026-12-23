@@ -6,11 +6,7 @@ import { useScrollParallax } from "@/shared/hooks/useScrollParallax";
 import { StarfieldCanvas } from "./StarfieldCanvas";
 import styles from "./CosmicBackdrop.module.scss";
 
-/**
- * Cenário espacial completo: nebulosas animadas em múltiplas camadas
- * (deriva, respiração, vórtice e faixa interestelar) com parallax suave,
- * além de canvas de estrelas, partículas e estrelas cadentes.
- */
+
 export function CosmicBackdrop() {
   const { prefersReducedMotion, isLowPower } = useMotionCapability();
   const scrollY = useScrollParallax(!isLowPower);
@@ -63,8 +59,8 @@ export function CosmicBackdrop() {
           style={
             enableParallax
               ? {
-                  transform: `translate3d(${px * 0.65}px, ${-slowDrift + py * 0.65}px, 0)`,
-                }
+                transform: `translate3d(${px * 0.65}px, ${-slowDrift + py * 0.65}px, 0)`,
+              }
               : undefined
           }
         >
@@ -78,8 +74,8 @@ export function CosmicBackdrop() {
           style={
             enableParallax
               ? {
-                  transform: `translate3d(${-px}px, ${-deepDrift - py}px, 0)`,
-                }
+                transform: `translate3d(${-px}px, ${-deepDrift - py}px, 0)`,
+              }
               : undefined
           }
         >

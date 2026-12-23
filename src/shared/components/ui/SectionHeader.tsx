@@ -6,9 +6,8 @@ interface SectionHeaderProps {
   align?: "left" | "center";
 }
 
-/**
- * Cabeçalho padronizado para cada região/seção do universo digital.
- */
+
+
 export function SectionHeader({
   sectorCode,
   sectorLabel,

@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 describe("useMotionCapability", () => {
-  it("returns reduced tier when prefers-reduced-motion matches", () => {
+  it("retorna reduced tier quando prefers-reduced-motion é satisfeito", () => {
     vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
       matches: query === "(prefers-reduced-motion: reduce)",
       media: query,
@@ -24,7 +24,7 @@ describe("useMotionCapability", () => {
     expect(result.current.tier).toBe("reduced");
   });
 
-  it("returns low tier on narrow mobile viewports", () => {
+  it("retorna low tier em viewports mobile estreitas", () => {
     vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
       matches: false,
       media: query,

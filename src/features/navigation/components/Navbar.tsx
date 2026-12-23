@@ -49,10 +49,10 @@ export function Navbar({ sectors }: NavbarProps) {
         Pular para o conteúdo principal
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
+      <header className="fixed inset-x-0 top-0 z-40 px-6 pt-4">
         <nav
           aria-label="Navegação principal do portfólio"
-          className={`mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-5 ${
+          className={`mx-auto flex max-w-6xl items-center justify-between px-5 py-2.5 sm:px-6 ${
             styles.navShell
           } ${isScrolled ? styles.navShellScrolled : ""}`}
         >
@@ -123,7 +123,7 @@ export function Navbar({ sectors }: NavbarProps) {
         {mobileOpen ? (
           <div
             id="menu-navegacao-mobile"
-            className={`mx-auto mt-3 max-w-6xl p-4 md:hidden ${styles.mobileDrawer}`}
+            className={`mx-auto mt-3 max-w-6xl p-5 md:hidden ${styles.mobileDrawer}`}
           >
             <ul className="flex flex-col gap-1.5">
               {sectors.map((sector) => {

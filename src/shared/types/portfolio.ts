@@ -92,7 +92,7 @@ export interface ProjectItem {
   demoUrl?: string;
   /** URL do repositório no GitHub (se configurada). */
   githubUrl?: string;
-  /** Marca se o card é um template aguardando preenchimento real do proprietário. */
+  /**  */
   isTemplate?: boolean;
 }
 

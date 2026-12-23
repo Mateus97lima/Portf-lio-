@@ -9,11 +9,6 @@ interface RevealSectionProps {
   delayMs?: number;
 }
 
-/**
- * Aplica transição suave de entrada quando o bloco entra na área visível,
- * mantendo exibição imediata quando prefers-reduced-motion está ativo
- * e estado inicial idêntico entre SSR e hidratação no cliente.
- */
 export function RevealSection({
   children,
   className = "",
@@ -65,15 +60,13 @@ export function RevealSection({
           ? undefined
           : { transitionDelay: `${delayMs}ms` }
       }
-      className={`${
-        prefersReducedMotion
+      className={`${prefersReducedMotion
           ? ""
           : "transition-all duration-700 ease-out will-change-transform"
-      } ${
-        revealed
+        } ${revealed
           ? "translate-y-0 opacity-100"
           : "translate-y-6 opacity-0"
-      } ${className}`.trim()}
+        } ${className}`.trim()}
     >
       {children}
     </div>

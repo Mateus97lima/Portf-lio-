@@ -216,7 +216,7 @@ export function StarfieldCanvas() {
       for (const wisp of wisps) {
         wisp.x += wisp.vx;
         wisp.y += wisp.vy;
-        wisp.phase += 0.008;
+        wisp.phase += 0.007;
 
         if (wisp.x < -wisp.radius) wisp.x = width + wisp.radius;
         if (wisp.x > width + wisp.radius) wisp.x = -wisp.radius;
@@ -226,7 +226,7 @@ export function StarfieldCanvas() {
         const yWrapped =
           ((wisp.y - scrollOffset * 0.05) % (height + wisp.radius * 2) +
             (height + wisp.radius * 2)) %
-            (height + wisp.radius * 2) -
+          (height + wisp.radius * 2) -
           wisp.radius;
 
         const pulseRadius = wisp.radius * (0.94 + 0.08 * Math.sin(wisp.phase));

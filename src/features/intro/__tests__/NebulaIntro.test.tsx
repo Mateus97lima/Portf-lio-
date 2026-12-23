@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NebulaIntro, NebulaIntroGate } from "@/features/intro";
 import {
+  generateBurstStars,
   generateIntroParticles,
   generateIntroStars,
   getIntroShootingStars,
@@ -18,7 +19,7 @@ afterEach(() => {
 });
 
 describe("nebulaField generators", () => {
-  it("generates deterministic stars across all three depth layers", () => {
+  it("gera estrelas de maneira determinada em três camadas", () => {
     const first = generateIntroStars(40);
     const second = generateIntroStars(40);
 
@@ -29,14 +30,15 @@ describe("nebulaField generators", () => {
     expect(layers).toEqual(new Set(["far", "mid", "near"]));
   });
 
-  it("generates particles and shooting stars cleanly", () => {
+  it("gera particles, burst stars e shooting stars de maneira limpa", () => {
     expect(generateIntroParticles(14)).toHaveLength(14);
+    expect(generateBurstStars(20)).toHaveLength(20);
     expect(getIntroShootingStars()).toHaveLength(3);
   });
 });
 
 describe("NebulaIntro", () => {
-  it("displays Mateus Lima and Full Stack Developer and triggers onComplete after ~7s", () => {
+  it("displays Mateus Lima, burst stars and Full Stack Developer and triggers onComplete after ~7s", () => {
     const onComplete = vi.fn();
     render(<NebulaIntro onComplete={onComplete} />);
 
@@ -44,6 +46,7 @@ describe("NebulaIntro", () => {
       screen.getByRole("heading", { name: "Mateus Lima" })
     ).toBeInTheDocument();
     expect(screen.getByText("Full Stack Developer")).toBeInTheDocument();
+    expect(screen.getByTestId("nebula-burst-stars").children.length).toBeGreaterThan(0);
 
     act(() => {
       vi.advanceTimersByTime(6999);
@@ -108,6 +111,7 @@ describe("NebulaIntro", () => {
     expect(
       screen.getByRole("heading", { name: "Mateus Lima" })
     ).toBeInTheDocument();
+    expect(screen.queryByTestId("nebula-burst-stars")).not.toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(1850);

@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe("ContactSection", () => {
-  it("copies email to clipboard and announces confirmation", async () => {
+  it("copia o email para a área de transferência e exibe uma mensagem de confirmação", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
       value: { writeText },

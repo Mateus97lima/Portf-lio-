@@ -25,6 +25,17 @@ export interface IntroParticle {
   color: string;
 }
 
+export interface IntroBurstStar {
+  id: string;
+  sizePx: number;
+  endX: string;
+  endY: string;
+  delayMs: number;
+  durationMs: number;
+  color: string;
+  hasFlare: boolean;
+}
+
 export interface IntroShootingStar {
   id: string;
   topPct: number;
@@ -48,6 +59,14 @@ const PARTICLE_PALETTE = [
   "rgba(56, 189, 248, 0.82)",
   "rgba(236, 72, 153, 0.78)",
   "rgba(196, 181, 253, 0.85)",
+];
+
+const BURST_STAR_PALETTE = [
+  "#ffffff",
+  "#e9d5ff",
+  "#bae6fd",
+  "#fbcfe8",
+  "#c4b5fd",
 ];
 
 /**
@@ -124,6 +143,40 @@ export function generateIntroParticles(
   }
 
   return particles;
+}
+
+/**
+ * Gera estrelas projetadas radialmente a partir do centro durante a explosão
+ * e expansão da nebulosa, em duas ondas coordenadas.
+ */
+export function generateBurstStars(
+  count: number,
+  seed = 77135
+): IntroBurstStar[] {
+  const rand = createSeededRandom(seed);
+  const burstStars: IntroBurstStar[] = [];
+
+  for (let i = 0; i < count; i += 1) {
+    const baseAngle = (i / Math.max(count, 1)) * Math.PI * 2;
+    const angle = baseAngle + (rand() - 0.5) * 0.42;
+    const radiusVmin = 18 + rand() * 38;
+    const isSecondWave = i % 3 === 0;
+
+    burstStars.push({
+      id: `burst-star-${i}`,
+      sizePx: Number((2.1 + rand() * 2.8).toFixed(2)),
+      endX: `${(Math.cos(angle) * radiusVmin).toFixed(2)}vmin`,
+      endY: `${(Math.sin(angle) * radiusVmin).toFixed(2)}vmin`,
+      delayMs: isSecondWave
+        ? Math.round(2450 + rand() * 900)
+        : Math.round(1150 + rand() * 1150),
+      durationMs: Math.round(2200 + rand() * 1600),
+      color: BURST_STAR_PALETTE[Math.floor(rand() * BURST_STAR_PALETTE.length)],
+      hasFlare: i % 4 === 0,
+    });
+  }
+
+  return burstStars;
 }
 
 export function getIntroShootingStars(): IntroShootingStar[] {

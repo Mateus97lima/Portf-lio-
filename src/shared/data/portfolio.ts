@@ -8,7 +8,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     intro:
       "Olá! Eu sou o Mateus, desenvolvedor focado em criar interfaces imersivas, responsivas e performáticas — conectando o front-end a APIs modernas e escaláveis no back-end.",
     availabilityLabel: "Disponível para novos projetos e desafios",
-    avatarUrl: "/images/profile-avatar.jpg",
+    avatarUrl: "/images/avatar.png",
     avatarAlt: "Foto de perfil de Mateus",
     isTemplate: true,
   },

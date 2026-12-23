@@ -103,7 +103,8 @@
 .nebulaCloudBlue,
 .nebulaCloudPink,
 .nebulaDustVeil,
-.nebulaCoreFlare {
+.nebulaCoreFlare,
+.nebulaShockwave {
   position: absolute;
   border-radius: 9999px;
   mix-blend-mode: screen;
@@ -227,6 +228,76 @@
   animation: coreIntensify 3.6s cubic-bezier(0.22, 1, 0.36, 1) 2.9s forwards;
 }
 
+.nebulaShockwave {
+  width: min(36vw, 280px);
+  height: min(36vw, 280px);
+  border: 1.5px solid rgba(216, 180, 254, 0.45);
+  background: radial-gradient(
+    circle,
+    transparent 52%,
+    rgba($nebula-purple, 0.22) 72%,
+    rgba($nebula-blue, 0.18) 86%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  opacity: 0;
+  animation: shockwaveExpand 2.5s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+}
+
+/* Estrelas projetadas na explosão da nebulosa */
+.burstLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.burstStar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  opacity: 0;
+  box-shadow:
+    0 0 10px currentColor,
+    0 0 20px rgba(192, 132, 252, 0.6);
+  will-change: transform, opacity;
+  animation: burstStarOut var(--burst-duration, 2.6s) cubic-bezier(0.12, 0.88, 0.28, 1) var(--burst-delay, 1.2s) forwards;
+}
+
+.burstStarFlare {
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  &::before {
+    width: 18px;
+    height: 1.5px;
+  }
+
+  &::after {
+    width: 1.5px;
+    height: 18px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.95) 50%,
+      transparent 100%
+    );
+  }
+}
+
 /* Partículas luminosas livres */
 .particleLayer {
   position: absolute;
@@ -297,7 +368,7 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  text-shadow: 0 0 40px rgba(168, 85, 247, 0.38);
+  filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.48));
   opacity: 0;
   animation: nameReveal 1.35s cubic-bezier(0.22, 1, 0.36, 1) 4s forwards;
 }
@@ -411,13 +482,16 @@
   .nebulaCloudBlue,
   .nebulaCloudPink,
   .nebulaDustVeil,
-  .nebulaCoreFlare {
+  .nebulaCoreFlare,
+  .nebulaShockwave {
     animation: none;
     opacity: 0.55;
     transform: none;
   }
 
   .nebulaSeed,
+  .nebulaShockwave,
+  .burstLayer,
   .particleLayer,
   .shootingLayer {
     display: none;
@@ -602,6 +676,45 @@
   }
 }
 
+@keyframes shockwaveExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.12);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes burstStarOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.2);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%)
+      translate3d(calc(var(--burst-x, 12vmin) * 0.45), calc(var(--burst-y, -12vmin) * 0.45), 0)
+      scale(1.28);
+  }
+  75% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%)
+      translate3d(var(--burst-x, 24vmin), var(--burst-y, -24vmin), 0)
+      scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate3d(calc(var(--burst-x, 24vmin) * 1.12), calc(var(--burst-y, -24vmin) * 1.12), 0)
+      scale(0.55);
+  }
+}
+
 @keyframes particleFloat {
   0% {
     opacity: 0;
@@ -640,13 +753,13 @@
     opacity: 0;
     letter-spacing: 0.28em;
     transform: translate3d(0, 14px, 0) scale(0.96);
-    filter: blur(8px);
+    filter: blur(8px) drop-shadow(0 0 10px rgba(168, 85, 247, 0.2));
   }
   100% {
     opacity: 1;
     letter-spacing: 0.06em;
     transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0);
+    filter: blur(0) drop-shadow(0 0 26px rgba(168, 85, 247, 0.48));
   }
 }
 

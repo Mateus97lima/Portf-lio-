@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useMotionCapability } from "@/shared/hooks/useMotionCapability";
 import {
+  generateBurstStars,
   generateIntroParticles,
   generateIntroStars,
   getIntroShootingStars,
@@ -28,7 +29,7 @@ const REDUCED_MOTION_DURATION_MS = 1800;
 /**
  * Abertura cinematográfica "Nebula Intro":
  * 1. Nascimento do espaço com estrelas em profundidade;
- * 2. Formação gradual da nebulosa em SCSS puro (múltiplos radial-gradients);
+ * 2. Formação gradual da nebulosa em SCSS puro (múltiplos radial-gradients) com onda de choque e estrelas da explosão;
  * 3. Intensificação luminosa, partículas e estrelas cadentes;
  * 4. Apresentação do desenvolvedor;
  * 5. Transição suave de saída informando o componente pai via onComplete.
@@ -45,6 +46,7 @@ export function NebulaIntro({
 
   const completedRef = useRef(false);
   const exitStartedRef = useRef(false);
+  const skipTimerRef = useRef<number | null>(null);
   const onCompleteRef = useRef(onComplete);
 
   useEffect(() => {
@@ -53,11 +55,16 @@ export function NebulaIntro({
 
   const starCount = prefersReducedMotion ? 28 : isLowPower ? 30 : 48;
   const particleCount = prefersReducedMotion ? 0 : isLowPower ? 8 : 16;
+  const burstStarCount = prefersReducedMotion ? 0 : isLowPower ? 14 : 26;
 
   const stars = useMemo(() => generateIntroStars(starCount), [starCount]);
   const particles = useMemo(
     () => generateIntroParticles(particleCount),
     [particleCount]
+  );
+  const burstStars = useMemo(
+    () => generateBurstStars(burstStarCount),
+    [burstStarCount]
   );
   const shootingStars = useMemo(
     () => (prefersReducedMotion ? [] : getIntroShootingStars()),
@@ -80,8 +87,17 @@ export function NebulaIntro({
     setIsExiting(true);
 
     const exitDuration = prefersReducedMotion ? 260 : EXIT_TRANSITION_MS;
-    window.setTimeout(finishIntro, exitDuration);
+    skipTimerRef.current = window.setTimeout(finishIntro, exitDuration);
   }, [finishIntro, prefersReducedMotion]);
+
+  // Limpeza garantida do timer de skip caso o componente desmonte antes do término
+  useEffect(() => {
+    return () => {
+      if (skipTimerRef.current !== null) {
+        window.clearTimeout(skipTimerRef.current);
+      }
+    };
+  }, []);
 
   // Bloqueio temporário da rolagem enquanto a introdução ocupa a tela
   useEffect(() => {
@@ -177,9 +193,10 @@ export function NebulaIntro({
         })}
       </div>
 
-      {/* 2 e 3. Formação e intensificação da nebulosa */}
+      {/* 2 e 3. Formação, explosão e intensificação da nebulosa */}
       <div className={styles.nebulaStage} aria-hidden="true">
         <div className={styles.nebulaSeed} />
+        <div className={styles.nebulaShockwave} />
         <div className={styles.nebulaCloudViolet} />
         <div className={styles.nebulaCloudBlue} />
         <div className={styles.nebulaCloudPrimary} />
@@ -187,6 +204,36 @@ export function NebulaIntro({
         <div className={styles.nebulaDustVeil} />
         <div className={styles.nebulaCoreFlare} />
       </div>
+
+      {/* Estrelas projetadas radialmente na explosão da nebulosa */}
+      {burstStars.length > 0 ? (
+        <div
+          className={styles.burstLayer}
+          data-testid="nebula-burst-stars"
+          aria-hidden="true"
+        >
+          {burstStars.map((burstStar) => (
+            <span
+              key={burstStar.id}
+              className={`${styles.burstStar} ${
+                burstStar.hasFlare ? styles.burstStarFlare : ""
+              }`}
+              style={
+                {
+                  width: `${burstStar.sizePx}px`,
+                  height: `${burstStar.sizePx}px`,
+                  color: burstStar.color,
+                  backgroundColor: burstStar.color,
+                  "--burst-x": burstStar.endX,
+                  "--burst-y": burstStar.endY,
+                  "--burst-delay": `${burstStar.delayMs}ms`,
+                  "--burst-duration": `${burstStar.durationMs}ms`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ) : null}
 
       {/* Partículas luminosas ao redor da nebulosa */}
       {particles.length > 0 ? (
@@ -236,6 +283,7 @@ export function NebulaIntro({
         </div>
       ) : null}
 
+      {/* 4. Apresentação do desenvolvedor */}
       <div className={styles.identityStage}>
         <h1 className={styles.devName}>{name}</h1>
         <div className={styles.horizonLine} aria-hidden="true" />

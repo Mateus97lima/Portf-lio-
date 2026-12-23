@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe("HeroSection", () => {
-  it("displays profile info, avatar and functional CTA links", () => {
+  it("Rende informações do perfil, avatar e links de CTA", () => {
     render(<HeroSection profile={PORTFOLIO_DATA.profile} />);
 
     expect(screen.getByText(PORTFOLIO_DATA.profile.name)).toBeInTheDocument();
